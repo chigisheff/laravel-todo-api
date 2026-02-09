@@ -1,13 +1,32 @@
-# Конспект: Тестовое задание Junior PHP Developer — ToDo API (Laravel 12)
+# # Task Management REST API(Laravel 12)
 
-## 1. Задача
-Разработать простой REST API для управления списком задач (ToDo List).
+## 1. Техническое задание
+Современный бэкенд для управления задачами: создание, просмотр, обновление и удаление задач с поддержкой пагинации, валидации и мягкого удаления.
 
 ### Требования:
 - CRUD для задач (title, description, status)
 - Валидация (title не пустой)
 - Использовать Laravel
 - Код на GitHub/GitLab
+
+## Возможности
+
+- Полноценный CRUD для задач (title, description, status)
+- Обязательная валидация полей
+- Пагинация списка задач (по 10 на страницу)
+- Soft Deletes (задачи не удаляются физически из БД)
+- Автоматический возврат ошибок в JSON-формате
+- Feature-тесты с покрытием всех основных сценариев (PHPUnit)
+- API Resources для красивого форматирования ответов
+- Готов к деплою (Docker / Laravel Sail / Forge / Vapor — можно доработать)
+
+## Технологии
+
+- PHP 8.2+
+- Laravel 12
+- MySQL / PostgreSQL
+- PHPUnit (feature tests)
+- Composer, Artisan, Vite
 
 ## 2. Что реализовано
 
@@ -37,13 +56,22 @@ PASS  Tests\Feature\TaskApiTest
 ## Установка и запуск
 
 1. Клонируйте репозиторий
-2. Установите зависимости
+
+   ```bash
+   git clone https://github.com/chigisheff/task-management-api.git
+   cd task-management-api
+
+2.Установите зависимости
 ```bash 
 composer install
 ```
 ### #Настроить соединение с MySQL.
+```bash 
+cp .env.example .env
+
+```
 В файле .env
-```.env
+```env
 
 DB_CONNECTION=mysql
 DB_HOST=localhost
@@ -65,7 +93,7 @@ php artisan migrate
 ```bash
 php artisan db:seed --class=TaskSeeder
 ```
-4. запустить сервер
+4. запустите сервер
 ```bash
 php artisan serve
 ```
@@ -118,3 +146,6 @@ curl -X POST http://localhost:8000/api/tasks \
   }
 }
 ```
+#### Лицензия
+MIT
+
